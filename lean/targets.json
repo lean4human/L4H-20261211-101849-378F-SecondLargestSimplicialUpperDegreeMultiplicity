@@ -24,6 +24,30 @@
           "value": "该公式计数达到次大互异上度的面，并预测从指定代数起，这个重数只取决于面的维数。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound includes equality. At dimension zero, generation two is admissible. The forty-eighth equation records one vertex of degree two, which is second among the distinct values one, two and three.",
+        "correspondence": {
+          "conclusion": "The second-largest distinct degree exists. Its multiplicity is half the product of one more and two more than the face dimension.",
+          "correspondence": "Finite recursion yields the specified complex. Filters and image give its face family, upper degrees, and distinct degree values. The two attained witnesses and inequalities specify the second rank, and a finite filter counts the faces attaining that rank.",
+          "definitions": "The unconstrained complex grows from one vertex by retaining existing faces and attaching a separate fresh vertex to every old nonempty face, including every new nonempty subface. Upper degree counts containing faces one dimension higher. Ranking uses distinct degrees and multiplicity counts faces.",
+          "hypotheses": "Face dimension is nonnegative and generation is at least two more than the dimension. An injective labeling of step and parent pairs that avoids the initial vertex expresses the freshness convention.",
+          "reviewer": "site-review-g1nBqEzo_Sq8zMdJFITiddjjzxsXMp05gknuprKckhk",
+          "scope": "The original conjecture covers vertices and positive-dimensional faces of the uncapped model. The related statements on the maximum degree, its gap to the next degree, and the set of values have their own conclusions.",
+          "source_statement": "The fifty-eighth equation on page six of the first preprint version gives the face count. The paragraph that follows gives the generation threshold and explicitly conjectures the formula for all admissible generations."
+        },
+        "dependencies": "The target imports Mathlib and directly defines the finite-set growth and counts. The source is the original unconstrained model and its upper-degree definitions. The target assumes neither the distinct-degree shift nor the adjacent multiplicity formulas.",
+        "domains": "Natural numbers for dimensions and generations agree with the source range, as both the dimension and the lower bound on the generation are nonnegative. Upper degrees and their multiplicities are also natural numbers.",
+        "evidence": {
+          "audit_sha256": "d0640d5833585bb2416ae1e57f5c92f79831905e411cb3dc6b0afca08c5395ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0471010650dba2e2b99036375a141bb16f82fa15246e0d4d641d59c2806d607d"
+        },
+        "nonvacuity": "Choose natural numbers for vertices, reserve zero for the initial vertex, and give each step and finite vertex set a positive code by pairing the step with the binary support code of that set. The sample arrays exhibit admissible generations with two distinct attained degrees.",
+        "preparer": "site-publication-930b9b49da2ad050aa4c2e5d8f05a7fd79a35325",
+        "reviewer": "site-review-g1nBqEzo_Sq8zMdJFITiddjjzxsXMp05gknuprKckhk",
+        "source_sha256": "d44fbf373859f95bfac6aec602176078244ee4fecd2a7a38bd6aba39e9fd2f9a",
+        "target_digest": "bb969fca4e09d1527965c4b48b34393b93fd20f6b5918b85e8ac14a81fa11168"
+      },
       "source": {
         "authors": [
           "S. N. Dorogovtsev",
@@ -35,7 +59,7 @@
         "revision": "930b9b49da2ad050aa4c2e5d8f05a7fd79a35325",
         "sha256": "d44fbf373859f95bfac6aec602176078244ee4fecd2a7a38bd6aba39e9fd2f9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bb969fca4e09d1527965c4b48b34393b93fd20f6b5918b85e8ac14a81fa11168"
     }
   }
