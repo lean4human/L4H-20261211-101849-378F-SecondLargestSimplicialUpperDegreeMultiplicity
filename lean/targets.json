@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101849-378F-SecondLargestSimplicialUpperDegreeMultiplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all integers $d\\ge 0$ and $n\\ge d+2$, prove that $K^{(d)}(n)$ has a second-largest value $\\widetilde{M}^{(d)}(n)$ and that its multiplicity is\n$$\nD^{(d)}\\!\\left(\\widetilde{M}^{(d)}(n),n\\right)=\\frac{(d+1)(d+2)}{2}.\n$$\nThe second-largest value is taken among the distinct upper degrees. In dimension zero, the faces are vertices and their upper degrees are their ordinary vertex degrees.",
+          "title": "Multiplicity of the second-largest distinct upper degree in deterministic simplicial complexes",
+          "value": "The formula counts the faces attaining the second-largest distinct upper degree and predicts that this count depends only on the face dimension from the stated generation onward."
+        },
+        "zh": {
+          "statement": "证明对所有满足 $d\\ge 0$、$n\\ge d+2$ 的整数 $d,n$，集合 $K^{(d)}(n)$ 都有次大值 $\\widetilde{M}^{(d)}(n)$，且它的重数为\n$$\nD^{(d)}\\!\\left(\\widetilde{M}^{(d)}(n),n\\right)=\\frac{(d+1)(d+2)}{2}.\n$$\n次大值在互异的上度值中选取。零维面是顶点，其上度就是通常的顶点度。",
+          "title": "确定性单纯复形中次大互异上度的重数",
+          "value": "该公式计数达到次大互异上度的面，并预测从指定代数起，这个重数只取决于面的维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. N. Dorogovtsev",
+          "P. L. Krapivsky"
+        ],
+        "locator": "Section Two, subsection C, equation fifty-eight and the conjecture sentence that immediately follows it, on page six of version one of the preprint.",
+        "path": "README.md",
+        "prior_credit": "Dorogovtsev and Krapivsky proposed the multiplicity formula and reported finite computations for it.",
+        "revision": "930b9b49da2ad050aa4c2e5d8f05a7fd79a35325",
+        "sha256": "d44fbf373859f95bfac6aec602176078244ee4fecd2a7a38bd6aba39e9fd2f9a"
+      },
+      "state": "preparing",
+      "target_digest": "bb969fca4e09d1527965c4b48b34393b93fd20f6b5918b85e8ac14a81fa11168"
+    }
+  }
 }
