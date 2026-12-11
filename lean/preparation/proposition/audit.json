@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial vertex is present before any label is used. Unused pairs may have distinct labels without altering any generated face.",
+      "clause": "fresh-labels",
+      "conclusion": "The hypotheses supply the separate fresh vertex adjoined to each old simplex in the original growth rule.",
+      "definitions": "Uncurrying identifies the label map with a function on pairs of a natural step index and a finite vertex set.",
+      "dependencies": "Pair injectivity and inequality to the initial vertex suffice for freshness throughout the finite-set recursion.",
+      "hypotheses": "Distinct step and parent pairs receive distinct labels, and no label is the initial vertex. Hence a label used at a given step cannot occur in the previous family.",
+      "nonvacuity": "Positive natural-number codes of step and binary support pairs provide a label map while reserving zero for the initial vertex.",
+      "quantifiers": "The vertex type, initial vertex and entire label map are universally quantified before the dimension and generation.",
+      "scope_and_credit": "This implements the fresh-vertex convention in the original authors’ abstract and the unconstrained model on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset yields the singleton new vertex. The full subset yields the enlarged parent simplex.",
+      "clause": "generation",
+      "conclusion": "Every retained face and every nonempty subface containing a newly adjoined vertex belongs to the new family.",
+      "definitions": "The starting family has just the singleton face. The successor union adds the fresh vertex to every subset of each parent.",
+      "dependencies": "Natural-number recursion, finite union, powerset and image implement the growth directly, with no assumed formulas for the face counts.",
+      "hypotheses": "The recursion uses the fresh labels of the previous clause and imposes no dimension cap on the old parents.",
+      "nonvacuity": "At the first step the family contains both singleton vertices and the edge they form, as shown on page two.",
+      "quantifiers": "The recursion gives every generation from zero onward. At each successor it ranges over every parent in the preceding generation.",
+      "scope_and_credit": "The construction is the unconstrained deterministic simplicial complex of Section Two, subsection A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is inclusive. In dimension zero it first permits generation two.",
+      "clause": "parameters",
+      "conclusion": "The existence and multiplicity assertions apply to every admissible pair, including all allowed vertex cases.",
+      "definitions": "Dimension is one less than the vertex cardinality and generation is the index of the growth recursion.",
+      "dependencies": "The finite computations through generation eight are supporting examples. They do not impose a cap in the target.",
+      "hypotheses": "Both parameters are natural numbers. The weak inequality on generation reproduces the source threshold exactly.",
+      "nonvacuity": "Each dimension admits at least the generation that is two more than it, so the quantified domain contains every dimension.",
+      "quantifiers": "The dimension and generation are universally quantified throughout the admissible range, with generation bounded below in terms of dimension.",
+      "scope_and_credit": "The lower bound comes from the sentence following the fifty-eighth equation. The positive-dimension condition belongs to the thirty-fourth equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A face with no containing simplex one dimension higher has upper degree zero. This possibility is retained.",
+      "clause": "upper-degree",
+      "conclusion": "The count is the upper degree used in the ranking and multiplicity. For singletons it counts incident edges and gives the ordinary vertex degree.",
+      "definitions": "Dimension is one less than cardinality. Upper degree counts larger simplices containing the given face and having exactly one additional vertex.",
+      "dependencies": "Finite-set containment and cardinality express the definition directly. No convention about lower degrees enters the count.",
+      "hypotheses": "The chosen face and all counted cofaces belong to the same uncapped generated complex.",
+      "nonvacuity": "The first generation contains one edge incident to both of its vertices, giving each of them upper degree one.",
+      "quantifiers": "The filters range over the finite family in the current generation and count cofaces separately for each chosen face of the stated dimension.",
+      "scope_and_credit": "This is the definition of upper degree in the original authors’ abstract, introduction and Section Two, subsection C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties collapse to one element of the image, while each face in a tie contributes to that degree’s multiplicity.",
+      "clause": "distinct-values-and-multiplicity",
+      "conclusion": "The target ranks the image and calculates multiplicity in the original family by testing equality to the runner-up value.",
+      "definitions": "A finite image records each attained degree once. The filter on faces counts each distinct face attaining the selected value.",
+      "dependencies": "The finite image, natural-number ordering and equality-based filter suffice to represent the ordered distinct values and their counts.",
+      "hypotheses": "Both operations use upper degrees computed in the same generation from the given dimension-specific family.",
+      "nonvacuity": "At generation two, degree three occurs on two vertices and degree two occurs once. Both degrees occupy a single rank each.",
+      "quantifiers": "The degree image uses every face of the given dimension. The count ranges over that same face family at the specified degree.",
+      "scope_and_credit": "The distinct list is defined in the thirty-second equation and the count in the paragraph before the forty-seventh equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated occurrences of the maximum produce just one rank. The second value must be strictly below that rank.",
+      "clause": "second-largest-rank",
+      "conclusion": "The rank inequalities uniquely pick the second-largest distinct value appearing as the degree argument of the multiplicity.",
+      "definitions": "The maximum is an upper bound for every attained value. The second witness is strictly smaller and is an upper bound for every value strictly below the maximum.",
+      "dependencies": "The rank depends on natural-number order and image membership. The target stipulates no additional formula for the numerical value of the second degree.",
+      "hypotheses": "Both witnesses must belong to the degree image. Together with strict inequality, this requires at least two distinct attained values.",
+      "nonvacuity": "At generation two the source reports vertex degrees one, two and three. The witnesses in this first eligible case are two and three.",
+      "quantifiers": "For every admissible instance, Lean requires an attained maximum and second value, then compares them to every attained degree.",
+      "scope_and_credit": "The authors define this rank immediately before the thirty-fifth equation and use it in the fifty-eighth equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the prescribed count is one. At positive-dimensional codimension two it agrees with the degree-two count in the conjectured boundary distribution.",
+      "clause": "second-largest-count",
+      "conclusion": "The final equality states the requested exact count in the affirmative direction of the original conjecture.",
+      "definitions": "The left side counts faces with upper degree equal to that witness. The right side is the product of two consecutive integers divided by two.",
+      "dependencies": "The equality is an obligation of the target. The degree-value shift, complete codimension-two distribution and finite samples are not assumptions.",
+      "hypotheses": "The generation threshold still applies to the count. The consecutive factors have even product, so the natural-number quotient is exact.",
+      "nonvacuity": "The sample arrays in the forty-eighth equation give one at generation two in dimension zero and three at generation three in dimension one.",
+      "quantifiers": "For every admissible dimension and generation, the equality is taken at the second-degree witness characterized by the preceding inequalities.",
+      "scope_and_credit": "The fifty-eighth equation and its following sentence give the original authors’ conjecture. The Mathematica calculations through generation eight give the recorded finite evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0471010650dba2e2b99036375a141bb16f82fa15246e0d4d641d59c2806d607d",
+  "repository": "lean4human/L4H-20261211-101849-378F-SecondLargestSimplicialUpperDegreeMultiplicity",
+  "reviewer_operation": "site-review-g1nBqEzo_Sq8zMdJFITiddjjzxsXMp05gknuprKckhk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed first preprint version gives the uncapped growth from one vertex, the codimension-one upper degree, the distinct ranking and the multiplicity count. The seven clauses cover the fresh labels, complete recurrence, full dimension and generation range, degree definition, distinct values and face counts, second-rank attainment and the final equality. The fifty-eighth equation and its following sentence supply the affirmative claim and its scope, including dimension zero. The other separately stated conjectures supply no assumptions for this one.",
+  "source_digest": "d44fbf373859f95bfac6aec602176078244ee4fecd2a7a38bd6aba39e9fd2f9a",
+  "target_id": "proposition"
+}

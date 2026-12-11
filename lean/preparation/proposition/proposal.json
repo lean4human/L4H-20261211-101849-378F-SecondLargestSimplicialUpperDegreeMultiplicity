@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Label a fresh vertex by $v(s,\\sigma)$ for each pair of a step index and a finite vertex set, with distinct labels for distinct pairs and with all labels different from $v_0$.",
+      "id": "fresh-labels",
+      "lean_fragment": "  ∀ (V : Type) [DecidableEq V] (initialVertex : V)\n    (label : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry label) →\n    (∀ s parent, label s parent ≠ initialVertex) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the unconstrained deterministic simplicial complex growth rule. Let $C_n$ be the family of nonempty faces at generation $n$, starting from $C_0=\\{\\{v_0\\}\\}$. Label a fresh vertex by $v(s,\\sigma)$ for each pair of a step index and a finite vertex set, with distinct labels for distinct pairs and with all labels different from $v_0$. At step $s+1$, keep all faces of $C_s$. For each $\\sigma\\in C_s$, adjoin the faces $\\{v(s+1,\\sigma)\\}\\cup\\beta$ for all $\\beta\\subseteq\\sigma$, including the empty subset.",
+      "id": "generation",
+      "lean_fragment": "      let complex : Finset (Finset V) :=\n        Nat.rec (motive := fun _ => Finset (Finset V)) {{initialVertex}}\n          (fun s prev =>\n            prev ∪ prev.biUnion (fun parent =>\n              parent.powerset.image (fun face => insert (label (s + 1) parent) face))) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all integers $d\\ge 0$ and $n\\ge d+2$",
+      "id": "parameters",
+      "lean_fragment": "∀ d n : ℕ, d + 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A face $\\tau\\in C_n$ has dimension $d$ if $|\\tau|=d+1$. Its upper degree is\n$$\nu_n(\\tau)=\\bigl|\\{\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\}\\bigr|.\n$$",
+      "id": "upper-degree",
+      "lean_fragment": "      let faces := complex.filter (fun face => face.card = d + 1)\n      let upperDegree := fun face : Finset V =>\n        (complex.filter (fun coface => face ⊆ coface ∧ coface.card = face.card + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $K^{(d)}(n)$ for the set of upper-degree values of the $d$-dimensional faces and $D^{(d)}(k,n)$ for the number of those faces whose upper degree is $k$.",
+      "id": "distinct-values-and-multiplicity",
+      "lean_fragment": "      let degreeValues := faces.image upperDegree\n      ∃ second largest : ℕ,\n        second ∈ degreeValues ∧ largest ∈ degreeValues ∧ second < largest ∧\n        (∀ k ∈ degreeValues, k ≤ largest) ∧\n        (∀ k ∈ degreeValues, k < largest → k ≤ second) ∧\n        (faces.filter (fun face => upperDegree face = second)).card =\n          (d + 1) * (d + 2) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all integers $d\\ge 0$ and $n\\ge d+2$, prove that $K^{(d)}(n)$ has a second-largest value $\\widetilde{M}^{(d)}(n)$ and that its multiplicity is\n$$\nD^{(d)}\\!\\left(\\widetilde{M}^{(d)}(n),n\\right)=\\frac{(d+1)(d+2)}{2}.\n$$\nThe second-largest value is taken among the distinct upper degrees. In dimension zero, the faces are vertices and their upper degrees are their ordinary vertex degrees.",
+      "id": "second-largest-rank",
+      "lean_fragment": "      ∃ second largest : ℕ,\n        second ∈ degreeValues ∧ largest ∈ degreeValues ∧ second < largest ∧\n        (∀ k ∈ degreeValues, k ≤ largest) ∧\n        (∀ k ∈ degreeValues, k < largest → k ≤ second) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD^{(d)}\\!\\left(\\widetilde{M}^{(d)}(n),n\\right)=\\frac{(d+1)(d+2)}{2}.\n$$",
+      "id": "second-largest-count",
+      "lean_fragment": "        (faces.filter (fun face => upperDegree face = second)).card =\n          (d + 1) * (d + 2) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-930b9b49da2ad050aa4c2e5d8f05a7fd79a35325",
+  "reading": {
+    "en": {
+      "contribution": "The formalization spells out the uncapped growth from one vertex, counts containing faces one dimension higher, and expresses the conjecture as attainment of a second distinct upper degree with the prescribed number of faces.",
+      "credit": "S. N. Dorogovtsev and P. L. Krapivsky proposed the conjecture in the fifty-eighth equation and the paragraph below it in the first preprint version of Deterministic simplicial complexes. They report computations through generation eight.",
+      "motivation": "The distinct upper degrees tell which values occur. Their multiplicities tell how many faces attain each value. The conjecture predicts that the count at the second-largest distinct degree depends only on face dimension after the stated generation threshold.",
+      "statement": "For all integers $d\\ge 0$ and $n\\ge d+2$, prove that $K^{(d)}(n)$ has a second-largest value $\\widetilde{M}^{(d)}(n)$ and that its multiplicity is\n$$\nD^{(d)}\\!\\left(\\widetilde{M}^{(d)}(n),n\\right)=\\frac{(d+1)(d+2)}{2}.\n$$\nThe second-largest value is taken among the distinct upper degrees. In dimension zero, the faces are vertices and their upper degrees are their ordinary vertex degrees.",
+      "title": "Multiplicity of the second-largest distinct upper degree in deterministic simplicial complexes"
+    },
+    "zh": {
+      "contribution": "此形式化从单个顶点出发，明确给出无维数上限的增长过程，按包含指定面且比它高一维的面数定义上度，并要求次大互异上度实际出现且达到该值的面数等于原文所给数目。",
+      "credit": "S. N. Dorogovtsev 与 P. L. Krapivsky 在《确定性单纯复形》预印本第一版的第五十八式及其下方段落提出此猜想，并报告了截至第八代的计算。",
+      "motivation": "互异上度的排序说明哪些值出现，上度的重数说明达到各个值的面有多少。代数至少比面的维数大二时，原猜想预言达到次大互异上度的面数只取决于维数。",
+      "statement": "证明对所有满足 $d\\ge 0$、$n\\ge d+2$ 的整数 $d,n$，集合 $K^{(d)}(n)$ 都有次大值 $\\widetilde{M}^{(d)}(n)$，且它的重数为\n$$\nD^{(d)}\\!\\left(\\widetilde{M}^{(d)}(n),n\\right)=\\frac{(d+1)(d+2)}{2}.\n$$\n次大值在互异的上度值中选取。零维面是顶点，其上度就是通常的顶点度。",
+      "title": "确定性单纯复形中次大互异上度的重数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101849-378F-SecondLargestSimplicialUpperDegreeMultiplicity",
+  "review_scope": {
+    "boundary_cases": "The lower bound includes equality. At dimension zero, generation two is admissible. The forty-eighth equation records one vertex of degree two, which is second among the distinct values one, two and three.",
+    "correspondence": {
+      "conclusion": "The second-largest distinct degree exists. Its multiplicity is half the product of one more and two more than the face dimension.",
+      "correspondence": "Finite recursion yields the specified complex. Filters and image give its face family, upper degrees, and distinct degree values. The two attained witnesses and inequalities specify the second rank, and a finite filter counts the faces attaining that rank.",
+      "definitions": "The unconstrained complex grows from one vertex by retaining existing faces and attaching a separate fresh vertex to every old nonempty face, including every new nonempty subface. Upper degree counts containing faces one dimension higher. Ranking uses distinct degrees and multiplicity counts faces.",
+      "hypotheses": "Face dimension is nonnegative and generation is at least two more than the dimension. An injective labeling of step and parent pairs that avoids the initial vertex expresses the freshness convention.",
+      "reviewer": "site-review-g1nBqEzo_Sq8zMdJFITiddjjzxsXMp05gknuprKckhk",
+      "scope": "The original conjecture covers vertices and positive-dimensional faces of the uncapped model. The related statements on the maximum degree, its gap to the next degree, and the set of values have their own conclusions.",
+      "source_statement": "The fifty-eighth equation on page six of the first preprint version gives the face count. The paragraph that follows gives the generation threshold and explicitly conjectures the formula for all admissible generations."
+    },
+    "dependencies": "The target imports Mathlib and directly defines the finite-set growth and counts. The source is the original unconstrained model and its upper-degree definitions. The target assumes neither the distinct-degree shift nor the adjacent multiplicity formulas.",
+    "domains": "Natural numbers for dimensions and generations agree with the source range, as both the dimension and the lower bound on the generation are nonnegative. Upper degrees and their multiplicities are also natural numbers.",
+    "nonvacuity": "Choose natural numbers for vertices, reserve zero for the initial vertex, and give each step and finite vertex set a positive code by pairing the step with the binary support code of that set. The sample arrays exhibit admissible generations with two distinct attained degrees.",
+    "preparer": "site-publication-930b9b49da2ad050aa4c2e5d8f05a7fd79a35325",
+    "reviewer": "site-review-g1nBqEzo_Sq8zMdJFITiddjjzxsXMp05gknuprKckhk",
+    "source_sha256": "d44fbf373859f95bfac6aec602176078244ee4fecd2a7a38bd6aba39e9fd2f9a",
+    "target_digest": "bb969fca4e09d1527965c4b48b34393b93fd20f6b5918b85e8ac14a81fa11168"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. N. Dorogovtsev",
+      "P. L. Krapivsky"
+    ],
+    "locator": "Section Two, subsection C, equation fifty-eight and the conjecture sentence that immediately follows it, on page six of version one of the preprint.",
+    "path": "README.md",
+    "prior_credit": "Dorogovtsev and Krapivsky proposed the multiplicity formula and reported finite computations for it.",
+    "revision": "930b9b49da2ad050aa4c2e5d8f05a7fd79a35325",
+    "sha256": "d44fbf373859f95bfac6aec602176078244ee4fecd2a7a38bd6aba39e9fd2f9a"
+  },
+  "source_digest": "d44fbf373859f95bfac6aec602176078244ee4fecd2a7a38bd6aba39e9fd2f9a",
+  "sources": {
+    "README.md": {
+      "sha256": "d44fbf373859f95bfac6aec602176078244ee4fecd2a7a38bd6aba39e9fd2f9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [DecidableEq V] (initialVertex : V)\n    (label : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry label) →\n    (∀ s parent, label s parent ≠ initialVertex) →\n    ∀ d n : ℕ, d + 2 ≤ n →\n      let complex : Finset (Finset V) :=\n        Nat.rec (motive := fun _ => Finset (Finset V)) {{initialVertex}}\n          (fun s prev =>\n            prev ∪ prev.biUnion (fun parent =>\n              parent.powerset.image (fun face => insert (label (s + 1) parent) face))) n\n      let faces := complex.filter (fun face => face.card = d + 1)\n      let upperDegree := fun face : Finset V =>\n        (complex.filter (fun coface => face ⊆ coface ∧ coface.card = face.card + 1)).card\n      let degreeValues := faces.image upperDegree\n      ∃ second largest : ℕ,\n        second ∈ degreeValues ∧ largest ∈ degreeValues ∧ second < largest ∧\n        (∀ k ∈ degreeValues, k ≤ largest) ∧\n        (∀ k ∈ degreeValues, k < largest → k ≤ second) ∧\n        (faces.filter (fun face => upperDegree face = second)).card =\n          (d + 1) * (d + 2) / 2\n",
+    "state": "preparing",
+    "target_digest": "bb969fca4e09d1527965c4b48b34393b93fd20f6b5918b85e8ac14a81fa11168"
+  },
+  "target_id": "proposition"
+}
